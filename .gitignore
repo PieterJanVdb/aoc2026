@@ -28,3 +28,9 @@ dhat-heap.json
 # Benchmarks
 
 data/timings.json
+
+# CARGO_HOME is set to ./.cargo by the nix shellHook; keep only the project config
+/.cargo/*
+!/.cargo/config.toml
+
+.direnv/
