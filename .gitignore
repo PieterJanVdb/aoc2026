@@ -34,3 +34,4 @@ data/timings.json
 !/.cargo/config.toml
 
 .direnv/
+.env

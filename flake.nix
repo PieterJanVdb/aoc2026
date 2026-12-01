@@ -27,6 +27,10 @@
         devShells.default =
           with pkgs;
           mkShell {
+            packages = [
+              aoc-cli
+            ];
+
             buildInputs = [
               (rust-bin.fromRustupToolchainFile ./rust-toolchain.toml)
             ];
