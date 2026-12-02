@@ -24,33 +24,20 @@ fn distance(a: u8, b: u8) -> u8 {
     (if a >= b { b + 6 } else { b }) - a
 }
 
-pub fn part_one(input: &str) -> Option<u64> {
-    let dist = once(0)
-        .chain(parse(input))
+fn run(colours: impl Iterator<Item = u8>) -> u64 {
+    once(0)
+        .chain(colours)
         .tuple_windows()
         .map(|(a, b)| distance(a, b) as u64)
-        .sum();
+        .sum()
+}
 
-    Some(dist)
+pub fn part_one(input: &str) -> Option<u64> {
+    Some(run(parse(input)))
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
-    let mut counts = parse(input).counts();
-    let mut pos: u8 = 0;
-    let mut total: u64 = 0;
-
-    while let Some(&key) = counts.keys().max_by_key(|&&c| distance(pos, c)) {
-        total += distance(pos, key) as u64;
-        pos = key;
-
-        let n = counts.get_mut(&key).unwrap();
-        *n -= 1;
-        if *n == 0 {
-            counts.remove(&key);
-        }
-    }
-
-    Some(total)
+    Some(run(parse(input).sorted_unstable_by_key(|&c| (6 - c) % 6)))
 }
 
 #[cfg(test)]
