@@ -28,7 +28,8 @@ pub fn part_one(input: &str) -> Option<u64> {
     let dist = once(0)
         .chain(parse(input))
         .tuple_windows()
-        .fold(0u64, |d, (a, b)| d + distance(a, b) as u64);
+        .map(|(a, b)| distance(a, b) as u64)
+        .sum();
 
     Some(dist)
 }
