@@ -29,10 +29,12 @@
           mkShell {
             packages = [
               aoc-cli
+              pkg-config
             ];
 
             buildInputs = [
               (rust-bin.fromRustupToolchainFile ./rust-toolchain.toml)
+              z3
             ];
 
             shellHook = ''
