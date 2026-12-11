@@ -75,7 +75,7 @@ fn distances_from(grid: &Grid<Tile>, start: Pos) -> HashMap<Pos, usize> {
 fn composite_shortest_distance_from(
     grid: &Grid<Tile>,
     start_positions: Vec<Pos>,
-    target_distance_maps: Vec<HashMap<Pos, usize>>,
+    target_distance_maps: &[HashMap<Pos, usize>],
 ) -> Option<usize> {
     let mut visited: HashSet<Vec<Pos>> = HashSet::new();
     let mut queue: BinaryHeap<Reverse<(usize, usize, Vec<Pos>)>> =
@@ -84,6 +84,10 @@ fn composite_shortest_distance_from(
     while let Some(Reverse((_, dist, state))) = queue.pop() {
         if !visited.insert(state.clone()) {
             continue;
+        }
+
+        if state.iter().all(|&p| grid[p] == Tile::Shelter) {
+            return Some(dist);
         }
 
         for dir in Dir::ALL {
@@ -110,10 +114,6 @@ fn composite_shortest_distance_from(
                 .map(|(i, pos)| target_distance_maps[i][pos])
                 .max()
                 .unwrap();
-
-            if worst_score == 0 {
-                return Some(dist + 1);
-            }
 
             queue.push(Reverse((dist + 1 + worst_score, dist + 1, next_state)))
         }
@@ -160,7 +160,7 @@ pub fn part_two(input: &str) -> Option<usize> {
                     })
                     .unzip();
 
-            composite_shortest_distance_from(grid, starting_positions, target_distance_maps)
+            composite_shortest_distance_from(grid, starting_positions, &target_distance_maps)
                 .unwrap()
         })
         .product();
