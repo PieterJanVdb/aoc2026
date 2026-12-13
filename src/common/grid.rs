@@ -8,7 +8,13 @@ pub struct Pos {
     pub col: usize,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+impl Pos {
+    pub fn new(row: usize, col: usize) -> Self {
+        Self { row, col }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Dir {
     Up,
     Right,
@@ -31,9 +37,9 @@ impl Dir {
 
 #[derive(Debug, Clone)]
 pub struct Grid<T> {
-    cells: Vec<T>,
-    width: usize,
-    height: usize,
+    pub cells: Vec<T>,
+    pub width: usize,
+    pub height: usize,
 }
 
 impl<T> Grid<T> {
